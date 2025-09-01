@@ -5,9 +5,9 @@ const port = 3000;
 app.use(express.json()); 
 
 const products = [
-  { id: 1, name: "Bottle", price: 250 },
-  { id: 2, name: "Bag", price: 500 },
-  { id: 3, name: "Pen", price: 50 }
+  { id: 1, name: "Colgate", price: 150 },
+  { id: 2, name: "mat", price: 50 },
+  { id: 3, name: "Pencil", price: 5 }
 ];
 
 app.get("/products", (req, res) => {
