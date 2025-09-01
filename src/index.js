@@ -10,14 +10,19 @@ const products = [
   { id: 3, name: "Pencil", price: 5 }
 ];
 
+// Root route
+app.get("/", (req, res) => {
+  res.send("Welcome to the Products API!");
+});
+
+// Get all products
 app.get("/products", (req, res) => {
   res.json(products);
 });
 
-
+// Add product to cart
 app.post("/cart", (req, res) => {
   const { productId, quantity } = req.body;
-
 
   const product = products.find(p => p.id === productId);
 
@@ -28,7 +33,6 @@ app.post("/cart", (req, res) => {
   const totalPrice = product.price * quantity;
   res.json({ productId, quantity, totalPrice });
 });
-
 
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
